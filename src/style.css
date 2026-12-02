@@ -11,3 +11,30 @@
 
 .matchupHeading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px}.matchupHeading h3{margin-bottom:5px}.matchupHeading p{font-size:12px;line-height:1.6;color:#74829a;margin:0}.matchupHeading>span{font-size:9px;font-weight:900;letter-spacing:1px;color:#8c79bd;white-space:nowrap;padding-top:7px}.matchupGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.matchupCard{background:#fff;border:1px solid #e0e9f2;border-radius:14px;padding:13px 14px;min-width:0}.matchupCardTop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}.matchupCardTop>b{font:18px 'Jua';color:#283754}.matchupCardTop>span{font-size:10px;font-weight:900;border-radius:99px;padding:5px 8px;white-space:nowrap}.matchupCardTop .good{background:#e6f7e9;color:#26834a}.matchupCardTop .bad{background:#ffebed;color:#c04e5b}.matchupCardTop .caution{background:#fff4dc;color:#9b7428}.matchupCard p{font-size:12px;line-height:1.65;color:#63718a;margin:7px 0 0}.matchupCard p strong{display:block;color:#394b69;font-size:11px;margin-bottom:2px}.matchupSection{border-bottom:0!important}.matchupSection .matchupGrid{margin-top:13px}
 @media(max-width:760px){.matchupGrid{grid-template-columns:1fr}.matchupHeading{display:block}.matchupHeading>span{display:inline-block;padding-top:9px}.matchupCard{padding:12px}}
+
+
+/* Full-screen champion manual */
+.guidePage{min-height:100vh;background:#f7fbff}
+.guidePageBar{min-height:62px;padding:12px max(18px,5vw);display:flex;align-items:center;gap:20px;background:#fff;border-bottom:1px solid #e0e9f2;position:sticky;top:0;z-index:8}
+.guideBack,.guidePageNav button{border:0;background:#eef6ff;color:#405675;border-radius:10px;padding:10px 13px;font-weight:900}
+.guidePageBar>span{font-size:10px;font-weight:900;letter-spacing:1px;color:#94a0b4}
+.guidePageNav{margin-left:auto;display:flex;gap:8px}
+.guidePageHero{height:270px;position:relative;overflow:hidden;background:#202b45;display:flex;align-items:flex-end;padding:30px max(22px,7vw);color:#fff}
+.guidePageHero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 24%;opacity:.63}
+.guidePageHero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#17233be8,#17233b44 75%),linear-gradient(0deg,#17233b99,transparent)}
+.guidePageHero>div{position:relative;z-index:1}
+.guidePageHero h1{font:clamp(42px,6vw,64px) 'Jua';margin:10px 0 4px}
+.guidePageHero p{margin:0;color:#e0e8f6;font-weight:700}
+.guidePageBody{max-width:1100px;margin:auto;padding:35px 28px 90px}
+.guidePageBody .guideSection{padding:25px 0;margin:0;border-bottom:1px solid #e1eaf2}
+.guidePageBody .guideSection h3{font:26px 'Jua';margin:0 0 17px;color:#263654}
+.guidePageBody .guideSection p{font-size:14px;line-height:1.85;color:#596982}
+.runeCompare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.runeOption{background:#fff;border:1px solid #dce7f1;border-radius:18px;padding:20px;box-shadow:0 8px 22px #2a4d7009}
+.runeOption.altRune{background:#f6f1ff;border-color:#e4dafa}
+.runeTag{display:inline-block;background:#e8f7ff;color:#496c8c;border-radius:20px;padding:5px 10px;font-size:10px;font-weight:900;letter-spacing:.5px}
+.altRune .runeTag{background:#e9defd;color:#7654a8}
+.runeOption h4{font:23px 'Jua';margin:12px 0 15px;color:#2d3d5d}
+.runeOption p{margin:12px 0!important;display:grid;grid-template-columns:105px 1fr;gap:12px;border-top:1px solid #e9eef4;padding-top:11px}
+.runeOption p b{color:#3f5271}
+@media(max-width:760px){.guidePageBar{padding:9px 12px;gap:8px;flex-wrap:wrap}.guidePageBar>span{display:none}.guidePageNav button{font-size:10px;padding:9px}.guidePageHero{height:220px;padding:22px}.guidePageBody{padding:20px 15px 60px}.runeCompare{grid-template-columns:1fr}.runeOption{padding:16px}.runeOption p{grid-template-columns:1fr;gap:3px}.guidePageBody .guideSection h3{font-size:23px}}
