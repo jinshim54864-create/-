@@ -70,3 +70,20 @@
 .draftTeamNotes b{font-size:12px;color:#405777}
 .draftTeamNotes p{font-size:12px;line-height:1.65;color:#687a92;margin:6px 0 0}
 @media(max-width:760px){.draftChoices,.draftBanGrid{grid-template-columns:1fr}.draftPickSummary{align-items:flex-start;flex-wrap:wrap}.draftPickSummary>span{margin-left:61px}.draftPlanHead h2{font-size:23px}}
+
+
+/* Advanced draft input workspace */
+.draftInputs{margin:0 0 24px}
+.draftInputHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.draftInputHead h2{font:24px 'Jua';margin:0;color:#293957}
+.draftInputHead span{font-size:9px;font-weight:900;letter-spacing:1.2px;color:#9a87c1}
+.draftInputs .draftChoices{margin:0 0 15px}
+.draftInputs .draftChoices input{width:100%;border:1px solid #dbe5ef;border-radius:12px;padding:13px;background:#fff;color:#344563;outline:none}
+.draftRoleGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.draftRoleGrid label{display:grid;gap:7px;font-size:12px;font-weight:900;color:#435574}
+.draftRoleGrid input{width:100%;min-width:0;border:1px solid #dbe5ef;border-radius:12px;padding:12px;background:#f9fcff;outline:none}
+.draftRoleGrid input:focus,.draftInputs .draftChoices input:focus{border-color:#8c71d5;box-shadow:0 0 0 3px #8c71d51c}
+.draftInputs>.primary{width:100%}
+.draftInputs .hint{margin-top:12px}
+@media(max-width:760px){.draftRoleGrid{grid-template-columns:1fr 1fr}.draftInputHead h2{font-size:21px}}
+@media(max-width:390px){.draftRoleGrid{grid-template-columns:1fr}}
