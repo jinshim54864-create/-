@@ -55,9 +55,9 @@ function App(){
     const teamThreats=[];
     if(/진입|돌진|암살|다이브/.test(words)) teamThreats.push("상대의 진입·다이브가 강하면 라인전 상성 외에 진입을 보조하는 챔피언도 밴 후보로 고려해.");
     if(/포킹|원거리|견제/.test(words)) teamThreats.push("포킹·원거리 조합이면 라인전 카운터보다 사거리와 포킹을 보강하는 챔피언을 우선 검토해.");
-    if(/탱커|앞라인|탱/.test(words)) teamThreats.push("상대 전열이 두꺼우면 현재 픽이 처리하기 어려운 탱커 대응 수단을 팀 차원에서 확인해.");
+    if(/탱커|앞라인|탱/.test(words)) teamThreats.push("상대 전열이 두꺼우면 현재 픽이 처리하기 어려운 탱커 대응 수단을 팀 차원에서 확인해."); if(/암살|돌진|진입|다이브/.test(words)) teamThreats.push("정글·미드의 진입 경로까지 고려해, 탑 상성보다 게임 전체를 무너뜨리는 핵심 진입 챔피언 밴을 검토해."); if(pickOrder==="선픽") teamThreats.push("선픽은 탑 카운터를 직접 확인하기 어려우므로, 범용성이 높은 픽을 우선하고 남은 밴은 아군이 어려워하는 라인에 맞추는 편이 좋아.");
     return {rows:rows.slice(0,5),teamThreats};
-  },[draftPick,draftGoal,enemy,comp]);
+  },[draftPick,draftGoal,enemy,comp,enemyJungle,enemyMid,enemyAdc,enemySupport,pickOrder]);
   const filtered=champions.filter(c=>c.name.includes(query)||c.type.includes(query)||c.role.toLowerCase().includes(query.toLowerCase()));
   const toggleFav=n=>setFavorites(v=>v.includes(n)?v.filter(x=>x!==n):[...v,n]);
   const nav=[["home","홈"],["draft","밴픽 분석"],["champions","챔피언 도감"],["favorites","즐겨찾기"]];
