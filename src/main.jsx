@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { Swords, Shield, Sparkles, Star, Search, ChevronRight, RotateCcw, Menu, X } from "lucide-react";
 import "./style.css";
 import { guides } from "./guides.js";
+import { matchupGuides } from "./matchups.js";
 
 const champions = [
   {name:"티모",key:"Teemo",role:"AD / AP",type:"원거리 견제",tags:["원거리","견제","실명"],rune:"집중 공격 / 콩콩이",spell:"점멸 + 점화",start:"도란의 반지 또는 도란의 검",items:"내셔의 이빨 · 리안드리 · 균열 생성기",good:["근접 전사","평타 의존"],bad:["긴 사거리","강한 돌진"],desc:"실명과 지속 견제로 상대의 라인전을 불편하게 만든다."},
@@ -65,7 +66,7 @@ function App(){
       <section className="guideSection"><h3>소환사 주문</h3><p>{guides[selected].spells}</p><h3 className="subHead">시작 아이템</h3><p>{guides[selected].start}</p></section>
       <section className="guideSection"><h3>아이템 빌드</h3><div className="buildList">{guides[selected].builds.map(([name,items])=><article key={name}><b>{name}</b><p>{items}</p></article>)}</div></section>
       <section className="guideSection"><h3>라인전 · 운영</h3><ol className="guideList">{guides[selected].plan.map((x,i)=><li key={i}>{x}</li>)}</ol></section>
-      <section className="guideSection"><h3>상성 정리</h3><p>{guides[selected].matchups}</p></section>
+      <section className="guideSection matchupSection"><div className="matchupHeading"><div><h3>상대 탑별 매치업 공략</h3><p>자주 만나는 탑 챔피언 8명 기준. 유불리뿐 아니라 실제 라인 운영법과 주의할 스킬을 정리했어.</p></div><span>TOP MATCHUPS</span></div><div className="matchupGrid">{(matchupGuides[selected]||[]).map(([enemyName,grade,plan,danger])=><article className="matchupCard" key={enemyName}><div className="matchupCardTop"><b>{enemyName}</b><span className={grade==="유리한 편"?"good":grade==="불리한 편"?"bad":"caution"}>{grade}</span></div><p><strong>공략</strong>{plan}</p><p><strong>주의</strong>{danger}</p></article>)}</div></section>
       <div className="guideNote"><b>패치 / 데이터 참고</b><p>{guides[selected].note}</p><small>룬·아이템은 패치와 매치업에 따라 달라질 수 있어. 특히 탑 비주류 픽은 표본이 작으므로 고정 정답이 아닌 시작점으로 활용해.</small></div>
     </div></section></div>}
     {page==="favorites"&&<main className="content"><div className="pageHead"><div className="eyebrow"><Star size={16}/> SAVED PICKS</div><h1>즐겨찾기</h1><p>자주 쓰는 챔피언을 모아두는 공간.</p></div><div className="champGrid">{champions.filter(c=>favorites.includes(c.name)).map(c=><article className="champCard" key={c.name}><img src={`https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${c.key}_0.jpg`} alt=""/><div className="champShade"/><button className="star" onClick={()=>toggleFav(c.name)}><Star fill="currentColor"/></button><div className="champText"><small>{c.role}</small><h3>{c.name}</h3><p>{c.desc}</p></div></article>)}</div>{favorites.length===0&&<p className="empty">아직 즐겨찾기가 없어. 도감에서 별을 눌러 추가해 줘.</p>}</main>}
