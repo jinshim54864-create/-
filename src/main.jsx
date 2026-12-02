@@ -1,0 +1,63 @@
+import React, { useMemo, useState } from "react";
+import { createRoot } from "react-dom/client";
+import { Swords, Shield, Sparkles, Star, Search, ChevronRight, RotateCcw, Menu, X } from "lucide-react";
+import "./style.css";
+
+const champions = [
+  {name:"티모",key:"Teemo",role:"AD / AP",type:"원거리 견제",tags:["원거리","견제","실명"],rune:"집중 공격 / 콩콩이",spell:"점멸 + 점화",start:"도란의 반지 또는 도란의 검",items:"내셔의 이빨 · 리안드리 · 균열 생성기",good:["근접 전사","평타 의존"],bad:["긴 사거리","강한 돌진"],desc:"실명과 지속 견제로 상대의 라인전을 불편하게 만든다."},
+  {name:"샤코",key:"Shaco",role:"AD / AP",type:"교란 · 함정",tags:["기습","교란","함정"],rune:"칼날비 / 유성",spell:"점멸 + 점화",start:"도란의 반지 또는 도란의 검",items:"빌드 방향에 따라 치명타·주문력 선택",good:["기동성 낮은 챔피언","예측 가능한 진입"],bad:["강한 유지력","광역 탐지"],desc:"박스와 분신으로 상대의 판단을 흔들고 정글 개입을 유도한다."},
+  {name:"트위스티드 페이트",key:"TwistedFate",role:"AD / AP",type:"원거리 유틸",tags:["원거리","기절","합류"],rune:"기민한 발놀림 / 감전",spell:"점멸 + 순간이동",start:"도란의 반지 또는 도란의 검",items:"공격 속도·주문력 빌드 선택",good:["짧은 사거리","이동기 부족"],bad:["강한 올인","긴 사거리"],desc:"골드 카드로 교전을 끊고 궁극기로 사이드 영향력을 만든다."},
+  {name:"쓰레쉬",key:"Thresh",role:"서포트형 AD",type:"유틸 · 픽",tags:["그랩","기절","세이브"],rune:"여진 / 빙결 강화",spell:"점멸 + 점화",start:"도란의 방패",items:"상황형 방어·유틸 아이템",good:["진입 의존","이동기 부족"],bad:["긴 사거리","지속 견제"],desc:"그랩과 랜턴으로 상대의 움직임을 제한하는 변칙 픽."},
+  {name:"마스터 이",key:"MasterYi",role:"AD",type:"근접 캐리",tags:["진입","지속 전투","성장"],rune:"정복자",spell:"점멸 + 순간이동",start:"도란의 검",items:"공격 속도·생존 아이템",good:["기동성 낮은 조합","약한 초반 압박"],bad:["강한 초반 견제","확정 군중 제어"],desc:"초반을 버티고 성장한 뒤 사이드와 교전에서 압박한다."},
+  {name:"볼리베어",key:"Volibear",role:"AD / AP",type:"근접 압박",tags:["다이브","유지력","교전"],rune:"착취 / 정복자",spell:"점멸 + 순간이동",start:"도란의 방패 또는 도란의 검",items:"체력·공격 속도·주문력 상황 선택",good:["짧은 사거리","약한 초반"],bad:["긴 사거리","카이팅"],desc:"강한 근접 교전과 포탑 다이브 위협으로 라인을 압박한다."},
+  {name:"루시안",key:"Lucian",role:"AD",type:"원거리 폭딜",tags:["원거리","기동성","견제"],rune:"집중 공격",spell:"점멸 + 순간이동",start:"도란의 검",items:"치명타·공격력 중심",good:["짧은 사거리","약한 초반"],bad:["강한 진입","방어력 높은 탱커"],desc:"초반 사거리와 순간 폭딜로 상대의 파밍을 방해한다."},
+  {name:"벡스",key:"Vex",role:"AP",type:"원거리 폭딜",tags:["공포","반진입","폭딜"],rune:"감전",spell:"점멸 + 순간이동",start:"도란의 반지",items:"마법 관통·주문력",good:["돌진형 챔피언","기동성 의존"],bad:["긴 사거리","안전한 유지력"],desc:"돌진을 받아치는 공포와 궁극기 연계가 핵심."},
+  {name:"모르가나",key:"Morgana",role:"AP",type:"속박 · 장판",tags:["속박","견제","보호막"],rune:"유성 / 콩콩이",spell:"점멸 + 순간이동",start:"도란의 반지",items:"주문력·스킬 가속",good:["이동기 부족","근접 접근"],bad:["긴 사거리","강한 유지력"],desc:"속박과 장판으로 접근 경로를 통제하는 픽."},
+  {name:"릴리아",key:"Lillia",role:"AP",type:"기동 견제",tags:["이동 속도","지속 피해","광역"],rune:"정복자",spell:"점멸 + 순간이동",start:"도란의 반지",items:"지속 피해·주문력",good:["기동성 낮은 근접","체력 위주"],bad:["즉발 폭딜","확정 CC"],desc:"이동 속도를 활용해 거리 조절을 반복하며 체력을 깎는다."},
+  {name:"소나",key:"Sona",role:"AP",type:"원거리 유틸",tags:["견제","회복","유틸"],rune:"콩콩이",spell:"점멸 + 순간이동",start:"도란의 반지",items:"주문력·마나·유틸",good:["짧은 사거리","약한 진입"],bad:["강한 다이브","긴 사거리"],desc:"짧은 견제와 회복으로 라인 유지력을 노리는 초변칙 픽."},
+  {name:"흐웨이",key:"Hwei",role:"AP",type:"장거리 포킹",tags:["원거리","포킹","지역 장악"],rune:"유성",spell:"점멸 + 순간이동",start:"도란의 반지",items:"마나·주문력·스킬 가속",good:["짧은 사거리","기동성 낮음"],bad:["강한 진입","측면 압박"],desc:"다양한 스킬 조합으로 사거리와 지역 장악력을 살린다."}
+];
+
+const enemies = {
+  "말파이트":["방어력","진입"],"다리우스":["근접","진입"],"가렌":["근접","회복"],"레넥톤":["진입","폭딜"],"잭스":["근접","진입"],"세트":["근접","폭딜"],"요네":["진입","기동성"],"이렐리아":["진입","기동성"],"아트록스":["근접","회복"],"케넨":["원거리","기동성"],"퀸":["원거리","견제"],"제이스":["원거리","포킹"],"베인":["원거리","견제"],"나서스":["성장","회복"],"문도":["탱커","회복"],"올라프":["근접","진입"]
+};
+function App(){
+  const [page,setPage]=useState("home"),[enemy,setEnemy]=useState(""),[comp,setComp]=useState(""),[selected,setSelected]=useState(""),[favorites,setFavorites]=useState(["티모","샤코"]),[query,setQuery]=useState(""),[mobileMenu,setMobileMenu]=useState(false);
+  const results=useMemo(()=>{
+    const e=enemies[enemy.trim()]||[];
+    const words=(comp+" "+enemy).toLowerCase();
+    return champions.map(c=>{
+      let score=50,why=[];
+      if(e.includes("근접")&&c.tags.includes("원거리")){score+=17;why.push("근접 상대를 사거리로 압박");}
+      if(e.includes("진입")&&c.tags.includes("공포")){score+=17;why.push("진입을 받아치는 수단 보유");}
+      if(e.includes("기동성")&&c.tags.includes("공포")){score+=8;why.push("돌진 견제 가능");}
+      if(e.includes("원거리")&&c.tags.includes("기동성")){score+=10;why.push("거리 좁히기 유리");}
+      if(/탱커|탱|앞라인/.test(words)&&["릴리아","티모","흐웨이"].includes(c.name)){score+=10;why.push("체력형 전열 상대로 지속 압박");}
+      if(/암살|진입|돌진/.test(words)&&["벡스","볼리베어","모르가나"].includes(c.name)){score+=8;why.push("진입 대응 또는 역공 가능");}
+      if(/포킹|원거리|견제/.test(words)&&["샤코","릴리아","루시안"].includes(c.name)){score+=7;why.push("교전 각도와 거리 조절");}
+      return {...c,score:Math.min(score,95),why:why.length?why:[c.desc]};
+    }).sort((a,b)=>b.score-a.score).slice(0,5);
+  },[enemy,comp]);
+  const filtered=champions.filter(c=>c.name.includes(query)||c.type.includes(query)||c.role.toLowerCase().includes(query.toLowerCase()));
+  const toggleFav=n=>setFavorites(v=>v.includes(n)?v.filter(x=>x!==n):[...v,n]);
+  const nav=[["home","홈"],["draft","밴픽 분석"],["champions","챔피언 도감"],["favorites","즐겨찾기"]];
+  const go=p=>{setPage(p);setMobileMenu(false);window.scrollTo(0,0)};
+  return <div className="app">
+    <header><button className="menuBtn" onClick={()=>setMobileMenu(!mobileMenu)} aria-label="메뉴">{mobileMenu?<X/>:<Menu/>}</button><button className="brand" onClick={()=>go("home")}><span className="brandMark">HEX</span><span>LANE HEX</span></button><nav>{nav.map(([id,label])=><button key={id} className={page===id?"active":""} onClick={()=>go(id)}>{label}</button>)}</nav><span className="patch">TOP LANE LAB</span></header>
+    {mobileMenu&&<div className="mobileNav">{nav.map(([id,label])=><button key={id} onClick={()=>go(id)}>{label}<ChevronRight size={17}/></button>)}</div>}
+    {page==="home"&&<main className="hero">
+      <div className="heroArt"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Teemo_0.jpg" alt="티모 챔피언 아트"/><div className="artTint"/></div>
+      <div className="heroCopy"><div className="eyebrow"><Sparkles size={15}/> THE ART OF TOP LANE HARASSMENT</div><h1>상대 탑을<br/><em>괴롭히는 데에는</em><br/>다 이유가 있다.</h1><p>픽은 감이 아니라 설계다.</p><button className="primary" onClick={()=>go("draft")}>밴픽 설계 시작하기 <ChevronRight size={18}/></button></div>
+      <div className="heroFoot"><span>LANE HEX / 001</span><span>UNUSUAL PICKS. SMART DRAFTS.</span></div>
+    </main>}
+    {page==="draft"&&<main className="content"><div className="pageHead"><div className="eyebrow"><Swords size={16}/> DRAFT WORKSHOP</div><h1>밴픽 분석</h1><p>상대 탑과 조합을 입력하면 보유 챔피언 중 추천 픽을 정리해.</p></div>
+      <section className="panel formGrid"><label>상대 탑 챔피언<input value={enemy} onChange={e=>setEnemy(e.target.value)} placeholder="예: 말파이트, 다리우스"/></label><label>상대 팀 조합 / 특징<input value={comp} onChange={e=>setComp(e.target.value)} placeholder="예: 탱커 2명, 돌진 많음, 포킹 조합"/></label><button className="primary" onClick={()=>{if(!enemy.trim()&&!comp.trim())setEnemy("말파이트")}}>분석하기 <Sparkles size={17}/></button><p className="hint">※ 추천 점수는 입력한 특징을 바탕으로 한 참고용 휴리스틱이며 승률 통계가 아니야.</p></section>
+      <div className="sectionTitle"><h2>추천 픽 TOP 5</h2><span>YOUR CHAMPION POOL</span></div><div className="recommendList">{results.map((c,i)=><article className="recommend" key={c.name}><div className="rank">{String(i+1).padStart(2,"0")}</div><img src={`https://ddragon.leagueoflegends.com/cdn/15.24.1/img/champion/${c.key}.png`} alt=""/><div className="recInfo"><h3>{c.name}<small>{c.role} · {c.type}</small></h3><p>{c.why.join(" · ")}</p></div><div className="score">{c.score}<small>FIT</small></div><button className="detailBtn" onClick={()=>setSelected(selected===c.name?"":c.name)}>{selected===c.name?"접기":"상세"} <ChevronRight size={15}/></button>{selected===c.name&&<div className="detail"><p>{c.desc}</p><p><b>룬 방향</b> {c.rune}　<b>스펠</b> {c.spell}</p><p><b>시작 아이템</b> {c.start}</p><p><b>아이템 방향</b> {c.items}</p></div>}</article>)}</div>
+      <section className="banPanel"><Shield/><div><b>밴 추천 참고</b><p>{enemy.trim()?enemy+" 상대로 라인전이 불편하다면, 내 주력 픽을 가장 크게 제한하는 상대 정글·탑 조합의 진입 수단을 우선 고려해.":"상대 탑과 조합을 입력하면 밴 우선순위를 더 구체화할 수 있어."}</p></div></section>
+    </main>}
+    {page==="champions"&&<main className="content"><div className="pageHead"><div className="eyebrow"><Sparkles size={16}/> CHAMPION INDEX</div><h1>챔피언 도감</h1><p>현재 등록된 탑 변칙 픽 12명.</p></div><div className="search"><Search/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="챔피언 / 유형 검색"/></div><div className="champGrid">{filtered.map(c=><article className="champCard" key={c.name}><img src={`https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${c.key}_0.jpg`} alt=""/><div className="champShade"/><button className="star" onClick={()=>toggleFav(c.name)} aria-label="즐겨찾기"><Star fill={favorites.includes(c.name)?"currentColor":"none"}/></button><div className="champText"><small>{c.role} · {c.type}</small><h3>{c.name}</h3><p>{c.desc}</p><div className="tags">{c.tags.map(t=><span key={t}>{t}</span>)}</div></div></article>)}</div></main>}
+    {page==="favorites"&&<main className="content"><div className="pageHead"><div className="eyebrow"><Star size={16}/> SAVED PICKS</div><h1>즐겨찾기</h1><p>자주 쓰는 챔피언을 모아두는 공간.</p></div><div className="champGrid">{champions.filter(c=>favorites.includes(c.name)).map(c=><article className="champCard" key={c.name}><img src={`https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${c.key}_0.jpg`} alt=""/><div className="champShade"/><button className="star" onClick={()=>toggleFav(c.name)}><Star fill="currentColor"/></button><div className="champText"><small>{c.role}</small><h3>{c.name}</h3><p>{c.desc}</p></div></article>)}</div>{favorites.length===0&&<p className="empty">아직 즐겨찾기가 없어. 도감에서 별을 눌러 추가해 줘.</p>}</main>}
+    <footer><b>LANE HEX</b><span>PATCH DATA & BUILDS REQUIRE PERIODIC REVIEW · NOT A WINRATE PREDICTOR</span></footer>
+  </div>
+}
+createRoot(document.getElementById("root")).render(<App/>);
