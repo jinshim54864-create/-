@@ -38,3 +38,5 @@
 .runeOption p{margin:12px 0!important;display:grid;grid-template-columns:105px 1fr;gap:12px;border-top:1px solid #e9eef4;padding-top:11px}
 .runeOption p b{color:#3f5271}
 @media(max-width:760px){.guidePageBar{padding:9px 12px;gap:8px;flex-wrap:wrap}.guidePageBar>span{display:none}.guidePageNav button{font-size:10px;padding:9px}.guidePageHero{height:220px;padding:22px}.guidePageBody{padding:20px 15px 60px}.runeCompare{grid-template-columns:1fr}.runeOption{padding:16px}.runeOption p{grid-template-columns:1fr;gap:3px}.guidePageBody .guideSection h3{font-size:23px}}
+
+.runeTree{border-top:1px solid #e9eef4;padding-top:12px;margin-top:12px}.runeTree>b{font-size:13px;color:#405574}.runeChips{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.runeChips span{background:#edf6ff;border:1px solid #dceaf6;color:#506784;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:800}.altRune .runeChips span{background:#fff}
