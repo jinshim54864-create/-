@@ -40,3 +40,33 @@
 @media(max-width:760px){.guidePageBar{padding:9px 12px;gap:8px;flex-wrap:wrap}.guidePageBar>span{display:none}.guidePageNav button{font-size:10px;padding:9px}.guidePageHero{height:220px;padding:22px}.guidePageBody{padding:20px 15px 60px}.runeCompare{grid-template-columns:1fr}.runeOption{padding:16px}.runeOption p{grid-template-columns:1fr;gap:3px}.guidePageBody .guideSection h3{font-size:23px}}
 
 .runeTree{border-top:1px solid #e9eef4;padding-top:12px;margin-top:12px}.runeTree>b{font-size:13px;color:#405574}.runeChips{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.runeChips span{background:#edf6ff;border:1px solid #dceaf6;color:#506784;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:800}.altRune .runeChips span{background:#fff}
+
+
+/* Pick-first draft planner */
+.draftPlan{margin:0 0 24px;background:linear-gradient(120deg,#fff 0%,#f3faff 55%,#f5efff 100%)}
+.draftPlanHead{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.draftPlanHead h2{font:27px 'Jua';margin:11px 0 4px;color:#263654}
+.draftPlanHead p,.draftExplain{font-size:12px;color:#77849a;margin:0;line-height:1.7}
+.draftHex{width:66px;height:74px;display:grid;place-content:center;text-align:center;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:#dff5a9;color:#415b36;font:12px 'Black Han Sans';letter-spacing:1px;flex:none}
+.draftChoices{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.draftChoices label{display:grid;gap:8px;font-size:12px;font-weight:900;color:#435574}
+.draftChoices select{width:100%;min-width:0;border:1px solid #dbe5ef;border-radius:12px;padding:13px;background:#fff;color:#344563;font:inherit;outline:none}
+.draftPickSummary{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid #e2eaf2;border-radius:15px;padding:12px 14px;margin-top:15px}
+.draftPickSummary img{width:48px;height:48px;border-radius:12px}
+.draftPickSummary b{font:18px 'Jua';color:#293957}
+.draftPickSummary p{font-size:11px;color:#78869b;margin:3px 0 0;line-height:1.5}
+.draftPickSummary>span{margin-left:auto;background:#f0eaff;color:#7654a8;padding:7px 10px;border-radius:9px;font-size:10px;font-weight:900;white-space:nowrap}
+.draftBanSection{margin-top:30px}
+.draftBanGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:14px}
+.draftBanCard{background:#fff;border:1px solid #e1e9f2;border-radius:15px;padding:14px;min-width:0}
+.draftBanTop{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.draftBanTop>b{font:19px 'Jua';color:#293957}
+.draftBanTop>span:last-child{margin-left:auto;font-size:10px;font-weight:900;border-radius:99px;padding:5px 8px}
+.draftBanTop .bad{background:#ffebed;color:#c04e5b}.draftBanTop .caution{background:#fff4dc;color:#9b7428}.draftBanTop .good{background:#e6f7e9;color:#26834a}
+.banRank{font-size:9px;font-weight:900;letter-spacing:1px;color:#9a86c4}
+.draftBanCard p{font-size:12px;line-height:1.65;color:#596982;margin:10px 0 6px}
+.draftBanCard small{display:block;font-size:11px;line-height:1.6;color:#8a96a9}
+.draftTeamNotes{background:#eef7ff;border:1px solid #dcebf7;border-radius:14px;padding:14px 16px;margin-top:14px}
+.draftTeamNotes b{font-size:12px;color:#405777}
+.draftTeamNotes p{font-size:12px;line-height:1.65;color:#687a92;margin:6px 0 0}
+@media(max-width:760px){.draftChoices,.draftBanGrid{grid-template-columns:1fr}.draftPickSummary{align-items:flex-start;flex-wrap:wrap}.draftPickSummary>span{margin-left:61px}.draftPlanHead h2{font-size:23px}}
