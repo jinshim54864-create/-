@@ -26,7 +26,7 @@ const enemies = {
   "말파이트":["방어력","진입"],"다리우스":["근접","진입"],"가렌":["근접","회복"],"레넥톤":["진입","폭딜"],"잭스":["근접","진입"],"세트":["근접","폭딜"],"요네":["진입","기동성"],"이렐리아":["진입","기동성"],"아트록스":["근접","회복"],"케넨":["원거리","기동성"],"퀸":["원거리","견제"],"제이스":["원거리","포킹"],"베인":["원거리","견제"],"나서스":["성장","회복"],"문도":["탱커","회복"],"올라프":["근접","진입"]
 };
 function App(){
-  const [page,setPage]=useState("home"),[enemy,setEnemy]=useState(""),[comp,setComp]=useState(""),[selected,setSelected]=useState(""),[favorites,setFavorites]=useState(["티모","샤코"]),[query,setQuery]=useState(""),[mobileMenu,setMobileMenu]=useState(false);
+  const [page,setPage]=useState("home"),[enemy,setEnemy]=useState(""),[comp,setComp]=useState(""),[selected,setSelected]=useState(""),[draftPick,setDraftPick]=useState("티모"),[draftGoal,setDraftGoal]=useState("견제와 라인 압박"),[favorites,setFavorites]=useState(["티모","샤코"]),[query,setQuery]=useState(""),[mobileMenu,setMobileMenu]=useState(false);
   const results=useMemo(()=>{
     const e=enemies[enemy.trim()]||[];
     const words=(comp+" "+enemy).toLowerCase();
@@ -42,6 +42,22 @@ function App(){
       return {...c,score:Math.min(score,95),why:why.length?why:[c.desc]};
     }).sort((a,b)=>b.score-a.score).slice(0,5);
   },[enemy,comp]);
+  const banAnalysis=useMemo(()=>{
+    const rows=(matchupGuides[draftPick]||[]).map(([name,grade,plan,danger])=>{
+      const base=grade==="불리한 편"?90:grade==="주의"?58:25;
+      const sameTop=enemy.trim()===name;
+      const score=base+(sameTop?35:0);
+      let reason=grade==="불리한 편"?"이 챔피언의 라인전 약점을 직접 찌르기 쉬운 상대야.":grade==="주의"?"스킬 교환과 거리 조절을 어렵게 만드는 상대야.":"현재 공략 기준으로는 밴 우선도가 낮은 편이야.";
+      if(sameTop) reason="상대가 이 챔피언을 골랐으므로, 현재 선택한 픽의 라인전 위험을 직접 줄이는 밴 후보야.";
+      return {name,grade,plan,danger,score,reason};
+    }).sort((a,b)=>b.score-a.score);
+    const words=(comp+" "+draftGoal).toLowerCase();
+    const teamThreats=[];
+    if(/진입|돌진|암살|다이브/.test(words)) teamThreats.push("상대의 진입·다이브가 강하면 라인전 상성 외에 진입을 보조하는 챔피언도 밴 후보로 고려해.");
+    if(/포킹|원거리|견제/.test(words)) teamThreats.push("포킹·원거리 조합이면 라인전 카운터보다 사거리와 포킹을 보강하는 챔피언을 우선 검토해.");
+    if(/탱커|앞라인|탱/.test(words)) teamThreats.push("상대 전열이 두꺼우면 현재 픽이 처리하기 어려운 탱커 대응 수단을 팀 차원에서 확인해.");
+    return {rows:rows.slice(0,5),teamThreats};
+  },[draftPick,draftGoal,enemy,comp]);
   const filtered=champions.filter(c=>c.name.includes(query)||c.type.includes(query)||c.role.toLowerCase().includes(query.toLowerCase()));
   const toggleFav=n=>setFavorites(v=>v.includes(n)?v.filter(x=>x!==n):[...v,n]);
   const nav=[["home","홈"],["draft","밴픽 분석"],["champions","챔피언 도감"],["favorites","즐겨찾기"]];
@@ -54,10 +70,10 @@ function App(){
       <div className="heroCopy"><div className="eyebrow"><Sparkles size={15}/> THE ART OF TOP LANE HARASSMENT</div><h1>상대 탑을<br/><em>괴롭히는 데에는</em><br/>다 이유가 있다.</h1><p>픽은 감이 아니라 설계다.</p><button className="primary" onClick={()=>go("draft")}>밴픽 설계 시작하기 <ChevronRight size={18}/></button></div>
       <div className="heroFoot"><span>LANE HEX / 001</span><span>UNUSUAL PICKS. SMART DRAFTS.</span></div>
     </main>}
-    {page==="draft"&&<main className="content"><div className="pageHead"><div className="eyebrow"><Swords size={16}/> DRAFT WORKSHOP</div><h1>밴픽 분석</h1><p>상대 탑과 조합을 입력하면 보유 챔피언 중 추천 픽을 정리해.</p></div>
-      <section className="panel formGrid"><label>상대 탑 챔피언<input value={enemy} onChange={e=>setEnemy(e.target.value)} placeholder="예: 말파이트, 다리우스"/></label><label>상대 팀 조합 / 특징<input value={comp} onChange={e=>setComp(e.target.value)} placeholder="예: 탱커 2명, 돌진 많음, 포킹 조합"/></label><button className="primary" onClick={()=>{if(!enemy.trim()&&!comp.trim())setEnemy("말파이트")}}>분석하기 <Sparkles size={17}/></button><p className="hint">※ 추천 점수는 입력한 특징을 바탕으로 한 참고용 휴리스틱이며 승률 통계가 아니야.</p></section>
+    {page==="draft"&&<main className="content"><div className="pageHead"><div className="eyebrow"><Swords size={16}/> DRAFT WORKSHOP</div><h1>밴픽 분석</h1><p>하고 싶은 픽부터 정하고, 그 픽을 살리기 위한 밴을 설계해.</p></div><section className="panel draftPlan"><div className="draftPlanHead"><div><span className="runeTag">MY DRAFT PLAN</span><h2>이번 판에 하고 싶은 픽</h2><p>내가 고른 챔피언의 약점을 기준으로 밴 우선순위를 계산해.</p></div><div className="draftHex">HEX<br/>PICK</div></div><div className="draftChoices"><label>하고 싶은 챔피언<select value={draftPick} onChange={e=>setDraftPick(e.target.value)}>{champions.map(c=><option key={c.name} value={c.name}>{c.name} · {c.role}</option>)}</select></label><label>이번 판에서 원하는 플레이<select value={draftGoal} onChange={e=>setDraftGoal(e.target.value)}><option>견제와 라인 압박</option><option>안정적인 성장</option><option>사이드 운영과 캐리</option><option>한타 기여와 유틸</option><option>초반 킬 압박</option></select></label></div><div className="draftPickSummary"><img src={`https://ddragon.leagueoflegends.com/cdn/15.24.1/img/champion/${champions.find(c=>c.name===draftPick)?.key}.png`} alt=""/><div><b>{draftPick} 중심 밴픽</b><p>{champions.find(c=>c.name===draftPick)?.desc}</p></div><span>{draftGoal}</span></div></section>
+      <section className="panel formGrid"><label>상대 탑 챔피언<input value={enemy} onChange={e=>setEnemy(e.target.value)} placeholder="예: 말파이트, 다리우스"/></label><label>상대 팀 조합 / 특징<input value={comp} onChange={e=>setComp(e.target.value)} placeholder="예: 탱커 2명, 돌진 많음, 포킹 조합"/></label><button className="primary" onClick={()=>{if(!enemy.trim()&&!comp.trim())setEnemy("말파이트")}}>상대 조합 분석 <Sparkles size={17}/></button><p className="hint">※ 내 픽의 매치업 공략과 입력한 조합 키워드를 바탕으로 한 참고용 분석이야. 승률 통계는 아니야.</p></section><section className="draftBanSection"><div className="sectionTitle"><h2>{draftPick}을 위한 밴 추천</h2><span>PROTECT YOUR PICK</span></div><p className="draftExplain">선택한 챔피언의 매치업 공략에서 불리한 상대와 주의 상대를 우선 정렬했어. 상대 탑을 입력하면 해당 챔피언을 우선 밴 후보로 올려.</p><div className="draftBanGrid">{banAnalysis.rows.map((b,i)=><article className="draftBanCard" key={b.name}><div className="draftBanTop"><span className="banRank">BAN {i+1}</span><b>{b.name}</b><span className={b.grade==="불리한 편"?"bad":b.grade==="주의"?"caution":"good"}>{b.grade}</span></div><p>{b.reason}</p><small>{b.danger}</small></article>)}</div>{banAnalysis.teamThreats.length>0&&<div className="draftTeamNotes"><b>상대 조합 추가 체크</b>{banAnalysis.teamThreats.map((x,i)=><p key={i}>{x}</p>)}</div>}</section>
       <div className="sectionTitle"><h2>추천 픽 TOP 5</h2><span>YOUR CHAMPION POOL</span></div><div className="recommendList">{results.map((c,i)=><article className="recommend" key={c.name}><div className="rank">{String(i+1).padStart(2,"0")}</div><img src={`https://ddragon.leagueoflegends.com/cdn/15.24.1/img/champion/${c.key}.png`} alt=""/><div className="recInfo"><h3>{c.name}<small>{c.role} · {c.type}</small></h3><p>{c.why.join(" · ")}</p></div><div className="score">{c.score}<small>FIT</small></div><button className="detailBtn" onClick={()=>{setSelected(c.name);go("guide")}}>상세 <ChevronRight size={15}/></button>{selected===c.name&&<div className="detail"><p>{c.desc}</p><p><b>룬 방향</b> {c.rune}　<b>스펠</b> {c.spell}</p><p><b>시작 아이템</b> {c.start}</p><p><b>아이템 방향</b> {c.items}</p></div>}</article>)}</div>
-      <section className="banPanel"><Shield/><div><b>밴 추천 참고</b><p>{enemy.trim()?enemy+" 상대로 라인전이 불편하다면, 내 주력 픽을 가장 크게 제한하는 상대 정글·탑 조합의 진입 수단을 우선 고려해.":"상대 탑과 조합을 입력하면 밴 우선순위를 더 구체화할 수 있어."}</p></div></section>
+      <section className="banPanel"><Shield/><div><b>밴픽 설계 메모</b><p>내가 하고 싶은 픽을 기준으로 라인전 카운터를 먼저 줄이고, 남은 밴은 상대 팀의 진입·포킹·탱커 구성에 맞춰 결정하시오. 팀 전체 밴픽은 아군 조합과 남은 픽 순서도 함께 고려해야 해.</p></div></section>
     </main>}
     {page==="champions"&&<main className="content"><div className="pageHead"><div className="eyebrow"><Sparkles size={16}/> CHAMPION INDEX</div><h1>챔피언 도감</h1><p>현재 등록된 탑 변칙 픽 12명.</p></div><div className="search"><Search/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="챔피언 / 유형 검색"/></div><div className="champGrid">{filtered.map(c=><article className="champCard" key={c.name} onClick={()=>{setSelected(c.name);go("guide")}} role="button" tabIndex={0} onKeyDown={e=>{if(e.key==="Enter"){setSelected(c.name);go("guide") }}}><img src={`https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${c.key}_0.jpg`} alt=""/><div className="champShade"/><button className="star" onClick={e=>{e.stopPropagation();toggleFav(c.name)}} aria-label="즐겨찾기"><Star fill={favorites.includes(c.name)?"currentColor":"none"}/></button><div className="champText"><small>{c.role} · {c.type}</small><h3>{c.name}</h3><p>{c.desc}</p><div className="tags">{c.tags.map(t=><span key={t}>{t}</span>)}</div><small className="openGuide">상세 공략 보기　↗</small></div></article>)}</div></main>}
 
