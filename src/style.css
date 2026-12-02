@@ -87,3 +87,6 @@
 .draftInputs .hint{margin-top:12px}
 @media(max-width:760px){.draftRoleGrid{grid-template-columns:1fr 1fr}.draftInputHead h2{font-size:21px}}
 @media(max-width:390px){.draftRoleGrid{grid-template-columns:1fr}}
+
+
+.draftBuildHint{margin:9px 2px 0;color:#8491a4;font-size:11px;line-height:1.6}
